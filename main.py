@@ -31,7 +31,26 @@ X = data.drop("G3", axis = 1)
 Y = data["G3"]
 
 #Performing Train-Test-Split
+from sklearn.model_selection import train_test_split
+X_train,X_test,Y_train,Y_test = train_test_split(X,Y, test_size = 0.2, random_state = 2)
 
+#ML Algorithm
 from sklearn.ensemble import RandomForestClassifier
 RFS = RandomForestClassifier(n_estimators=100,random_state=5)
-RFS.
+RFS.fit(X_train,Y_train)
+y_pred = RFS.predict(X_test)
+
+#Printing Confusion Matrix and Accuracy
+from sklearn.metrics import confusion_matrix,classification_report,accuracy_score
+
+matrix = confusion_matrix(Y_test,y_pred)
+sns.heatmap(matrix, annot= True,fmt ='d')
+plt.title("Confusion Matrix")
+plt.xlabel("Predict")
+plt.ylabel("Actual")
+plt.show()
+
+acc = accuracy_score(Y_test,y_pred)
+print("By Percentage =",acc*100,"%")
+
+print(classification_report(Y_test,y_pred))
